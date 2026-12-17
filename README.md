@@ -6,6 +6,8 @@
 
 A tiny macOS menu bar utility that stops ordinary clicks from turning into accidental drags.
 
+![ClickGuard menu in Lithuanian: tolerance radius slider, test window, excluded apps, open at login and language switch](docs/images/clickguard-lt.png)
+
 With some mice, the pointer moves by a point or two while you press the left button. macOS treats that as the start of a drag, so a browser tab jumps out of the tab bar, a file nudges in Finder, or an object shifts in an editor. ClickGuard ignores these tiny movements between press and release. When you drag on purpose, the drag starts as soon as the pointer leaves a small tolerance radius.
 
 - No click delay: presses and releases are passed through immediately.
