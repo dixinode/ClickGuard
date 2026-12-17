@@ -1,0 +1,30 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests, release build and ad hoc signing
+        run: scripts/build_app.sh
+      - name: Package
+        run: ditto -c -k --keepParent dist/ClickGuard.app ClickGuard.app.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClickGuard-app
+          path: ClickGuard.app.zip
+          retention-days: 14
