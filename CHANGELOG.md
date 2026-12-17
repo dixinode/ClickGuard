@@ -13,6 +13,7 @@ All notable changes to this project are documented here. The format follows
 - `CLICKGUARD_OPEN=test,exclusions` and `CLICKGUARD_SNAPSHOT_DIR` environment variables that open windows at launch and save PNGs of them (see docs/TESTING.md).
 
 ### Changed
+- The app is built as a universal binary (Apple Silicon and Intel).
 - Bundle identifier is now `io.github.dixinode.ClickGuard`. Settings, Accessibility access and the login item have to be set up again once.
 - Documentation and code comments are in English.
 - CI runs on pushes to `main`, on pull requests and on demand.

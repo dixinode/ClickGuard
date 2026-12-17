@@ -27,9 +27,13 @@ if [[ "${1:-}" != "--skip-tests" ]]; then
 fi
 
 echo "==> Release build"
-rm -rf "$ROOT/.build/release" "$DIST"
-swift build -c release --product ClickGuard
-BIN="$(swift build -c release --show-bin-path)/ClickGuard"
+rm -rf "$DIST"
+# Universal binary (Apple Silicon + Intel). ARCHS="arm64" builds a single architecture.
+ARCH_FLAGS=()
+for a in ${ARCHS:-arm64 x86_64}; do ARCH_FLAGS+=(--arch "$a"); done
+swift build -c release --product ClickGuard "${ARCH_FLAGS[@]}"
+BIN="$(swift build -c release "${ARCH_FLAGS[@]}" --show-bin-path)/ClickGuard"
+echo "    $(lipo -info "$BIN" | sed 's/.*: //')"
 
 echo "==> Packaging .app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"

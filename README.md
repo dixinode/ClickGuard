@@ -26,8 +26,26 @@ The filter is a small deterministic state machine (`Sources/ClickGuardCore/DragF
 
 ## Requirements
 
-- macOS 13 Ventura or later (Apple Silicon and Intel).
+- macOS 13 Ventura or later, Apple Silicon or Intel.
 - To build: Xcode or the Command Line Tools with Swift 5.9 or later.
+
+## Download
+
+Grab `ClickGuard.app.zip` from the [latest release](https://github.com/dixinode/ClickGuard/releases/latest), unzip it and move `ClickGuard.app` to `Applications` or `~/Applications`. It is a universal app for Apple Silicon and Intel Macs.
+
+Release builds are ad hoc signed, not notarized, so macOS blocks the first launch. Open it once like this:
+
+1. Double-click `ClickGuard.app`; macOS says it cannot verify the developer. Press **Done**.
+2. Open System Settings → Privacy & Security, scroll down and press **Open Anyway** next to ClickGuard.
+3. Confirm with **Open Anyway** (and your password or Touch ID).
+
+Or, from Terminal, after checking the source:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/ClickGuard.app
+```
+
+If you would rather not trust a downloaded binary, build it yourself; it takes about a minute.
 
 ## Build and install
 
@@ -47,7 +65,7 @@ CODESIGN_IDENTITY="Apple Development: Your Name (TEAMID)" scripts/build_app.sh
 
 `install.sh` puts a single copy into `~/Applications/ClickGuard.app` and never overwrites a different app with the same name.
 
-Each push to `main` is also built by GitHub Actions. The zipped, ad hoc signed app can be downloaded from the run's artifacts. macOS will warn about an app from an unidentified developer; building it yourself avoids that.
+Each push to `main` and every pull request is also built by GitHub Actions.
 
 To run only the tests:
 
